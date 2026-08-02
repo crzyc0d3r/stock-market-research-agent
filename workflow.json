@@ -1,0 +1,19 @@
+{
+  "name": "stock-research",
+  "nodes": [
+    {"id": "market_data", "block": "market_data", "config": {"function": "TIME_SERIES_DAILY", "news_limit": 5}},
+    {"id": "indicators", "block": "indicators", "config": {"sma_windows": [20, 50], "rsi_period": 14}},
+    {"id": "analyst", "block": "analyst", "config": {"style": "concise"}},
+    {"id": "report", "block": "report", "config": {"title": "Stock Research Briefing"}},
+    {"id": "telegram", "block": "telegram", "config": {"parse_mode": "Markdown"}}
+  ],
+  "edges": [
+    {"from": "market_data", "to": "indicators"},
+    {"from": "market_data", "to": "analyst"},
+    {"from": "indicators", "to": "analyst"},
+    {"from": "market_data", "to": "report"},
+    {"from": "indicators", "to": "report"},
+    {"from": "analyst", "to": "report"},
+    {"from": "report", "to": "telegram"}
+  ]
+}
