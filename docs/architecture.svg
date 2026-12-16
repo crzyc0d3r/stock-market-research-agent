@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="496" height="870" viewBox="0 0 496 870" role="img" aria-labelledby="title description">
+  <title id="title">Stock market research workflow workflow from workflow.json to telegram</title>
+  <desc id="description">workflow.json → engine.py DAG executor. engine.py DAG executor → market_data Alpha Vantage / offline demo. market_data Alpha Vantage / offline demo → indicators SMA - RSI - range. market_data Alpha Vantage / offline demo → analyst rules - OpenAI - Ollama. indicators SMA - RSI - range → analyst rules - OpenAI - Ollama. market_data Alpha Vantage / offline demo → report Markdown briefing. indicators SMA - RSI - range → report Markdown briefing. analyst rules - OpenAI - Ollama → report Markdown briefing. report Markdown briefing → telegram Bot API / dry run.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="494" height="868" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M258.5,68.26 C258.5,77.73 258.5,88.27 258.5,98.55" class="edge-bg"/><path d="M258.5,68.26 C258.5,77.73 258.5,88.27 258.5,98.55" class="edge"/><polygon class="arrow" points="262.11,98.53 258.5,108.83 254.9,98.53"/></g>
+    <g class="gray"><path d="M258.5,189.39 C258.5,198.92 258.5,209.42 258.5,219.84" class="edge-bg"/><path d="M258.5,189.39 C258.5,198.92 258.5,209.42 258.5,219.84" class="edge"/><polygon class="arrow" points="262.11,219.65 258.5,229.95 254.9,219.65"/></g>
+    <g class="gray"><path d="M258.5,333.46 C258.5,343.28 258.5,353.62 258.5,363.52" class="edge-bg"/><path d="M258.5,333.46 C258.5,343.28 258.5,353.62 258.5,363.52" class="edge"/><polygon class="arrow" points="262.11,363.35 258.5,373.65 254.9,363.35"/></g>
+    <g class="gray"><path d="M167.42,333.27 C152.13,345.73 138.36,360.63 129.5,378 112.74,410.85 116.56,452.66 124,485.02" class="edge-bg"/><path d="M167.42,333.27 C152.13,345.73 138.36,360.63 129.5,378 112.74,410.85 116.56,452.66 124,485.02" class="edge"/><polygon class="arrow" points="127.47,484.02 126.52,494.89 120.48,485.8"/></g>
+    <g class="gray"><path d="M221.49,454.33 C210.62,465.29 198.58,477.43 187.18,488.92" class="edge-bg"/><path d="M221.49,454.33 C210.62,465.29 198.58,477.43 187.18,488.92" class="edge"/><polygon class="arrow" points="189.96,491.24 180.15,496.01 184.84,486.16"/></g>
+    <g class="gray"><path d="M349.58,333.27 C364.87,345.73 378.64,360.63 387.5,378 425.62,452.7 385.32,550.05 353.37,607.79" class="edge-bg"/><path d="M349.58,333.27 C364.87,345.73 378.64,360.63 387.5,378 425.62,452.7 385.32,550.05 353.37,607.79" class="edge"/><polygon class="arrow" points="356.68,609.26 348.45,616.42 350.42,605.69"/></g>
+    <g class="gray"><path d="M277.1,454.25 C283.38,468.04 289.94,483.97 294.5,499 305.08,533.87 312.16,574.35 316.55,605.61" class="edge-bg"/><path d="M277.1,454.25 C283.38,468.04 289.94,483.97 294.5,499 305.08,533.87 312.16,574.35 316.55,605.61" class="edge"/><polygon class="arrow" points="320.12,605.12 317.92,615.8 312.97,606.07"/></g>
+    <g class="gray"><path d="M197.59,575.33 C215.29,586.9 234.99,599.78 253.41,611.83" class="edge-bg"/><path d="M197.59,575.33 C215.29,586.9 234.99,599.78 253.41,611.83" class="edge"/><polygon class="arrow" points="255.36,608.8 262.01,617.45 251.42,614.83"/></g>
+    <g class="gray"><path d="M322.5,696.33 C322.5,705.97 322.5,716.51 322.5,726.72" class="edge-bg"/><path d="M322.5,696.33 C322.5,705.97 322.5,716.51 322.5,726.72" class="edge"/><polygon class="arrow" points="326.11,726.58 322.5,736.88 318.9,726.58"/></g>
+    <g class="ink"><rect class="node" x="159.5" y="0" width="198" height="68" rx="14"/><circle class="well" cx="190.5" cy="34" r="20"/><use xlink:href="#i-file" transform="translate(177.3,20.8) scale(.55)"/><text x="279.5" y="40" class="main">workflow.json</text></g>
+    <g class="blue"><rect class="node" x="160" y="113" width="197" height="76" rx="14"/><circle class="well" cx="191" cy="151" r="20"/><use xlink:href="#i-code" transform="translate(177.8,137.8) scale(.55)"/><text x="279.5" y="145.5" class="main">engine.py</text><text x="279.5" y="168.5" class="sub">DAG executor</text></g>
+    <g class="green"><rect class="node" x="119.5" y="234" width="278" height="99" rx="14"/><circle class="well" cx="150.5" cy="283.5" r="20"/><use xlink:href="#i-grid" transform="translate(137.3,270.3) scale(.55)"/><text x="279.5" y="266.5" class="main">market_data</text><text x="279.5" y="289.5" class="sub">Alpha Vantage / offline</text><text x="279.5" y="312.5" class="sub">demo</text></g>
+    <g class="blue"><rect class="node" x="143" y="378" width="231" height="76" rx="14"/><circle class="well" cx="174" cy="416" r="20"/><use xlink:href="#i-stack" transform="translate(160.8,402.8) scale(.55)"/><text x="279.5" y="410.5" class="main">indicators</text><text x="279.5" y="433.5" class="sub">SMA - RSI - range</text></g>
+    <g class="violet"><rect class="node" x="0" y="499" width="281" height="76" rx="14"/><circle class="well" cx="31" cy="537" r="20"/><use xlink:href="#i-shield" transform="translate(17.8,523.8) scale(.55)"/><text x="161.5" y="531.5" class="main">analyst</text><text x="161.5" y="554.5" class="sub">rules - OpenAI - Ollama</text></g>
+    <g class="green"><rect class="node" x="201" y="620.01" width="243" height="76" rx="14"/><circle class="well" cx="232" cy="658.01" r="20"/><use xlink:href="#i-bars" transform="translate(218.8,644.81) scale(.55)"/><text x="343.5" y="652.51" class="main">report</text><text x="343.5" y="675.51" class="sub">Markdown briefing</text></g>
+    <g class="ink"><rect class="node" x="211.5" y="741.01" width="222" height="76" rx="14"/><circle class="well" cx="242.5" cy="779.01" r="20"/><use xlink:href="#i-send" transform="translate(229.3,765.81) scale(.55)"/><text x="343.5" y="773.51" class="main">telegram</text><text x="343.5" y="796.51" class="sub">Bot API / dry run</text></g>
+  </g>
+</svg>

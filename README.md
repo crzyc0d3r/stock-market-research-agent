@@ -1,4 +1,4 @@
-# stock-market-research-agent
+# Stock market research workflow
 
 An agentic stock market research workflow: it pulls market data and news for a
 ticker, computes technical indicators, has an analyst step (LLM or
@@ -14,33 +14,22 @@ the whole pipeline runs locally (or in Docker) with zero external services.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    W[workflow.json] --> E[engine.py<br/>DAG executor]
-    E --> MD[market_data<br/>Alpha Vantage / offline demo]
-    MD --> IN[indicators<br/>SMA - RSI - range]
-    MD --> AN[analyst<br/>rules - OpenAI - Ollama]
-    IN --> AN
-    MD --> RP[report<br/>Markdown briefing]
-    IN --> RP
-    AN --> RP
-    RP --> TG[telegram<br/>Bot API / dry run]
-```
+![Stock market research workflow workflow from workflow.json to telegram](docs/architecture.svg)
 
 ## Code map
 
 | File | Responsibility |
 | --- | --- |
-| `workflow.json` | Declarative workflow: nodes (typed blocks + config) and edges (data flow). |
-| `engine.py` | Loads the workflow, validates it, topologically sorts nodes, runs each block with the merged outputs of its upstream nodes. |
-| `blocks/__init__.py` | Registry mapping block type names to their `run(inputs, config)` functions. |
-| `blocks/market_data.py` | Fetches quote, daily price series, and news sentiment from [Alpha Vantage](https://www.alphavantage.co/documentation/) (REST; the same data is available via their [MCP server](https://mcp.alphavantage.co)); `--offline` generates deterministic synthetic data instead. |
-| `blocks/indicators.py` | SMA(20/50) trend, RSI(14), ~6-month range position, 1-month return. |
-| `blocks/analyst.py` | Writes the research note. Backends: deterministic rules (default), any OpenAI-compatible endpoint, or a local model via [Ollama](https://github.com/ollama/ollama). |
-| `blocks/report.py` | Assembles the final Markdown briefing. |
-| `blocks/telegram.py` | Sends the briefing with the [Telegram Bot API](https://core.telegram.org/bots/api); dry-runs (prints to stdout) unless `--send` and bot credentials are set. |
-| `main.py` | CLI entry point. |
-| `Dockerfile` | Container image for hosting the workflow locally. |
+| [`workflow.json`](workflow.json) | Declarative workflow: nodes (typed blocks + config) and edges (data flow). |
+| [`engine.py`](engine.py) | Loads the workflow, validates it, topologically sorts nodes, runs each block with the merged outputs of its upstream nodes. |
+| [`blocks/__init__.py`](blocks/__init__.py) | Registry mapping block type names to their `run(inputs, config)` functions. |
+| [`blocks/market_data.py`](blocks/market_data.py) | Fetches quote, daily price series, and news sentiment from [Alpha Vantage](https://www.alphavantage.co/documentation/) (REST; the same data is available via their [MCP server](https://mcp.alphavantage.co)); `--offline` generates deterministic synthetic data instead. |
+| [`blocks/indicators.py`](blocks/indicators.py) | SMA(20/50) trend, RSI(14), ~6-month range position, 1-month return. |
+| [`blocks/analyst.py`](blocks/analyst.py) | Writes the research note. Backends: deterministic rules (default), any OpenAI-compatible endpoint, or a local model via [Ollama](https://github.com/ollama/ollama). |
+| [`blocks/report.py`](blocks/report.py) | Assembles the final Markdown briefing. |
+| [`blocks/telegram.py`](blocks/telegram.py) | Sends the briefing with the [Telegram Bot API](https://core.telegram.org/bots/api); dry-runs (prints to stdout) unless `--send` and bot credentials are set. |
+| [`main.py`](main.py) | CLI entry point. |
+| [`Dockerfile`](Dockerfile) | Container image for hosting the workflow locally. |
 
 Blocks communicate through plain dicts: each block returns a dict that is
 merged into the inputs of every downstream block, so adding a node = writing
